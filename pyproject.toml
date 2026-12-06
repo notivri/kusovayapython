@@ -1,0 +1,33 @@
+[project]
+name = "food-delivery"
+version = "0.1.0"
+description = "Two-service food delivery system: Django core + Flask logistics pricing microservice"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1",
+    "flask>=3.1",
+    "requests>=2.32",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "django_service.settings"
+pythonpath = [".", "django_service"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["**/migrations", ".venv"]
+
+[tool.ruff.lint]
+ignore = ["RUF012"]
+
+[dependency-groups]
+dev = [
+    "markdown>=3.11.4",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+]
